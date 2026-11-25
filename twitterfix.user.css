@@ -2,7 +2,7 @@
 @name           TwitterFix
 @namespace      https://github.com/unknooly/css-themes
 @updateURL      https://github.com/unknooly/css-themes/raw/main/twitterfix.user.css
-@version        1.1.12
+@version        1.1.13
 @description    Fix some stuff on Twitter (X)
 @author         Chaos (https://github.com/unknooly)
 ==/UserStyle== */
@@ -112,7 +112,8 @@ div{
 ,[class="css-175oi2r r-1adg3ll r-1ny4l3l"]:has([src*="discount"]) /* premium ad (discount) */
 ,[href="/i/premium-business"] /* "Business" button */ 
 ,a[href*="/creators/studio"] /* "Creator Studio" */
-,[class="css-g5y9jx r-1q9bdsx r-1udh08x r-18u37iz r-1h0z5md"] /* "Access your post analytics" /
+,[class="css-g5y9jx r-1q9bdsx r-1udh08x r-18u37iz r-1h0z5md"] /* "Access your post analytics" */
+,[aria-label="Get Grok Bot with X Premium"] /* "Get Grok Bot with X Premium" */
 
 /* Grok and AI */
 ,a[href="/i/grok"] /* Grok */
