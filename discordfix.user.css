@@ -2,7 +2,7 @@
 @name           DiscordFix
 @namespace      https://github.com/unknooly/css-themes
 @updateURL      https://github.com/unknooly/css-themes/raw/main/discordfix.user.css
-@version        1.2.1
+@version        1.2.2
 @description    Fix some stuff on Discord
 @author         Chaos (https://github.com/unknooly)
 ==/UserStyle== */
@@ -56,6 +56,7 @@
 ,[class="_972a0d22c8afa7f0-channel e45859d60799ad7c-container"]:has([href="/store"]) /* Store  button on dm */
 ,[class="notice__29487 theme-dark theme-darker images-dark"] /* "You have 3 days left to get a free trial of Nitro" */
 ,[class="page_pog62O"]:has(>div>div>section>div>div>[data-testid="quest-home-hero-banner"])
+,[id*="popout"]:has(>[data-mana-component="popover"]) /* "Transform your voice in any call" popup */
 {
     display: none;
 }
