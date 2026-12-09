@@ -2,7 +2,7 @@
 @name           TwitterFix
 @namespace      https://github.com/unknooly/css-themes
 @updateURL      https://github.com/unknooly/css-themes/raw/main/twitterfix.user.css
-@version        1.1.14
+@version        1.2
 @description    Fix some stuff on Twitter (X)
 @author         Chaos (https://github.com/unknooly)
 ==/UserStyle== */
@@ -30,32 +30,21 @@
 }
 
 [class="css-g5y9jx r-kemksi r-1kqtdi0 r-1867qdf r-1phboty r-rs99b7 r-1ifxtd0 r-1udh08x"] /* main elements */
-,[data-testid="whoToFollowSspAd"] /* line separator below search bar */
-,[class="css-g5y9jx r-1kqtdi0 r-1867qdf r-1phboty r-1ifxtd0 r-1udh08x r-1niwhzg r-1yadl64"] /* terms of service & stuff */
-,[class="css-175oi2r r-vacyoi r-ttdzmv"]>[class="css-175oi2r r-1ifxtd0"] /* "Subscribe to Premium" ad */
+,section[class*="border-fg-alpha-06 bg-primary overflow-hidden rounded-2xl border bg-linear-to-br"]:has(>ul>li>[href="/i/broadcasts/2qVyAdNKKrjmMl"]) /* Live on X */
+,section[class*="overflow-hidden rounded-2xl border border-fg-alpha-06 bg-primary bg-linear-to-br"] /* Today’s News, What’s happening, Who to follow */
+,[aria-label="Footer"][class="flex flex-wrap items-center gap-y-1 px-4 py-3"] /* terms of service & stuff */
 {
     /* removes right side bar */
     display: none !important;
 }
 
-div{
-    /* removes the animation of video controls */
-    transition-duration: 0ms !important;
-}
-
-[aria-label="Trending"] [aria-label="Search"]{
-    /* creates distance for home page's search bar */
-    padding: 100px 0 0 20px !important;
-} [class="css-175oi2r r-136ojw6"]{
-	/* creates distance for explore page's search bar */
-	padding: 20px 0;
-} [class="css-175oi2r r-1e5uvyk r-ii8lfi"]>[class="css-175oi2r"]:has([placeholder="Search Bookmarks"]){
-	/* hides search bookmark bar */
-	display: none !important;
-} input[placeholder="Search"]{
+input[placeholder="Search"]{
     /* home/explore pages' search button */
 	min-height: 50px;
     font-size: 20px;
+} [class="hidden gap-2 px-2 h-[53px] sm:flex items-start justify-between pt-3"]{
+    /* creates distance for explore pages' search button */
+    min-height: 80px;
 }
 
 /* Content-Warned images */
@@ -67,71 +56,31 @@ div{
     display: none !important;
 }
 
-.css-175oi2r.r-633pao.r-u8s1d.r-dkhcqf.r-axxi2z.r-18jm5s1.r-13qz1uu{
-	/* hides notification of new posts */
-	visibility: hidden !important;
+/* hides notification of new posts */
+div:has(>button[class*="relative isolate outline-focus transition-colors before:pointer-events-none before:absolute"]){
+    display: none !important;
 }
 
 /* everything below is one thing altogether */
 
 /* BLOAT */
-.css-175oi2r>[href="/i/topics/pinned"] /* PinnedByPeopleYouFollow strings */
-,.css-175oi2r>[aria-label="Timeline: Carousel"] /* Pinned/DiscoverNewCommunities tweets */
-,.css-175oi2r[class="css-175oi2r r-1wtj0ep r-1mmae3n r-3pj75a r-1ny4l3l"] /* DiscoverNewCommunities/WhoToFollow div with the string */
-,.css-175oi2r[href="/i/communities/suggested"] /* "Show more" of DiscoverNewCommunities tweets */
-,.css-175oi2r[href^="/i/connect_people?user_id="]  /* "Show more" of WhoToFollow tweets */
-,[class="css-g5y9jx"]:has(>div>div>a[href*="/i/connect_people"]) /* "Show more" of WhoToFollow inside profiles */
-,.css-175oi2r>.css-175oi2r.r-l00any.r-109y4c4.r-kuekak /* div that adds margin/border to timeline */
-,[aria-label="undefined unread items"] /* hides new unread posts' notification circle */
-,.css-18t94o4.css-1dbjc4n.r-168457u.r-sdzlij.r-tznlht.r-1777fci.r-orgf3d.r-1ny4l3l.r-ymttw5.r-d3hbe1.r-o7ynqc.r-6416eg.r-nx0j10 /* SeeNewTweets button (in-timeline notification) */
-,[aria-label$="posts"] [class="css-175oi2r r-1mmae3n r-3pj75a r-1loqt21 r-o7ynqc r-6416eg r-1ny4l3l"]:has([class="css-146c3p1"]) /*  WhoToFollow accounts */
-,[aria-label$="Timeline: Your Home Timeline"] [class="css-175oi2r r-1mmae3n r-3pj75a r-1loqt21 r-o7ynqc r-6416eg r-1ny4l3l"]:has([class="css-146c3p1"]) /* WhoToFollow accounts on timeline */
-,a[href="/i/verified-orgs-signup"] /* VerifiedOrgs button on left side bar */
-,[class="css-175oi2r r-1mmae3n r-3pj75a r-1loqt21 r-o7ynqc r-6416eg r-1ny4l3l"]:has(button[aria-label~="Subscribe"]) /* Subscribe suggestions */
-,[class="css-175oi2r r-1wtj0ep r-1mmae3n r-3pj75a r-o7ynqc r-6416eg r-1ny4l3l r-1loqt21"] /* RevisitYourBookmarks on timeline */
-,.r-1dum35f.r-z2knda.r-1udh08x:has([aria-label="Who to follow"]) /* WhoToFollow list on profile that shows after following someone */
-,[data-testid="cellInnerDiv"]:has(h2[role="heading"]) /* "WhoToFollow" on timeline  */
-,[class="css-g5y9jx"]:has(>div>div>[data-testid="UserCell"] [aria-label^="Follow "]) /* WhoToFollow recommended profiles */
-,[data-testid="cellInnerDiv"]:has([class="css-g5y9jx r-l00any r-109y4c4 r-gu4em3"]) /* WhoToFollow line separator */
-,[aria-label="Timeline: Explore"]>div>[data-testid="cellInnerDiv"]:has([class="css-175oi2r r-1adg3ll r-1ny4l3l"]) /* line separator on explore page */
-,a[href="/jobs"] /* Jobs */
-,[data-testid="analytics-preview"] /* analytics on profile */
+[aria-label="undefined unread items"] /* hides new unread posts' notification circle */
+,[aria-keyshortcuts="."] /* SeeNewTweets button (in-timeline notification) / "[icon] posted" */
+,[class="pointer-events-none absolute -top-0.5 -end-0.5 size-[10px] rounded-full bg-btn-brand"] /* notification button from account switcher */
 ,[aria-label^="Subscribe"] /* "Subscribe" (to someone else's twitter) button on (their) profile */
-,[aria-label="Send a tip"] /* send a tip button on someone else's profile */
 ,[class="css-175oi2r r-1adg3ll r-1ny4l3l"]:has([href="/explore"]) /* explore button that appears after trend stuff */
 ,[data-testid="trend"] /* some random trend stuff that appears on timeline */
-,[role="tooltip"] /* tooltips */
-,[class="css-g5y9jx"]:has(>[class="css-g5y9jx r-1adg3ll r-1ny4l3l"]>* [href="https://www.tse.jus.br/eleicoes/eleicoes-2026"]) /* elections */
-,[class="css-g5y9jx"]:has(>[class="css-g5y9jx r-1adg3ll r-1ny4l3l"]>* [src*="grok-bot-black-friday"])
 ,[aria-label="Calls"] /* Calls/Calendar feature */
 
 /* ADS */
-,[class$="css-175oi2r r-494qqr"]:has([href^="/i/premium_sign_up"]) /* GoAd-freeWithPremium+ tweet */
-,[href="/i/premium_sign_up"]/* hides premium button on left sidebar */
-,[class="css-175oi2r r-1ifxtd0"]>[class*="r-1udh08x r-18u37iz r-1h0z5md"]:has(img[src*="premium_nux/analytics"]) /* "Access your post analytics" on own user tweet */
-,[class="css-175oi2r r-1ifxtd0"]:has([src*="premium"]) /* ad padding */
-,[class="css-175oi2r r-1adg3ll r-1ny4l3l"]:has([src*="discount"]) /* premium ad (discount) */
-,[href="/i/premium-business"] /* "Business" button */ 
-,a[href*="/creators/studio"] /* "Creator Studio" */
-,[class="css-g5y9jx r-1q9bdsx r-1udh08x r-18u37iz r-1h0z5md"] /* "Access your post analytics" */
-,[aria-label="Get Grok Bot with X Premium"] /* "Get Grok Bot with X Premium" */
+,[href="/i/premium_sign_up"]/* premium button on left sidebar */
+,a[href*="/creators/studio"] /* "Creator Studio" on left sidebar */
 
 /* Grok and AI */
-,a[href="/i/grok"] /* Grok */
-,[role="presentation"]:has( [aria-label="Generate image"]) /* Generate image button */
-,[class="css-175oi2r r-sdzlij r-1phboty r-rs99b7 r-lrvibr r-2yi16 r-1qi8awa r-3pj75a r-1loqt21 r-o7ynqc r-6416eg r-1ny4l3l"]:has(svg) /* AI profile summary */
-,[class="css-175oi2r r-1s2bzr4 r-dnmrzs r-bnwqim"] /* AI buttons on tweet */
-,[aria-label="Enhance your post with Grok"] /* button about the label, appears on top "post" section */
-,[data-testid="GrokDrawer"] /* Grok button, similar to DMs button */
-,[aria-label="Grok actions"] /* Grok button on tweets */
+,a[href="/i/grok"] /* Grok button on left sidebar */
+,div:has(>[aria-label="Expand Grok"]) /* Grok button, similar to DMs button */
+,[aria-label="Explain this post"] /* Grok button on tweets */
 ,[class="css-175oi2r r-18u37iz r-1h0z5md"]:has([aria-label="Grok actions"]) /* "Explain this post" AI button */
-,[aria-label="Profile Summary"] /* AI button on profile */
-,[data-testid="verified_profile_visitor_upsell"] /* "You aren't verified yet" message on profile */
-,[class="css-175oi2r"]>[class="css-175oi2r r-1adg3ll r-1ny4l3l"]:has([href*="/i/grok"]) /* reply with grok "DeepSearch" */
-,[aria-label*="Get Premium for"] /* "Get Premium" ad on main page */
-,[class="css-175oi2r r-yfoy6g"]:has([href*="/i/premium_sign_up"]) /* timeline ad */
-,[class="css-175oi2r r-yfoy6g r-1867qdf r-1ifxtd0 r-1udh08x"] /* "Try Grok Imagine" */
-,[class="css-g5y9jx"]:has(>[class="css-g5y9jx r-1adg3ll r-1ny4l3l"]>* [src*="https://ton.twitter.com/onboarding/subscriptions"]) /* "Meet Grok Bot" on timeline */
 {
 	display: none !important;
 }

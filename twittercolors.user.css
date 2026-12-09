@@ -2,232 +2,57 @@
 @name           TwitterColors
 @namespace      https://github.com/unknooly/css-themes
 @updateURL		https://github.com/unknooly/css-themes/raw/main/twittercolors.user.css
-@version        1.1.3
+@version        1.2
 @description    Change color of Twitter (X)
 @author         Chaos (https://github.com/unknooly)
 
 @preprocessor stylus
 
 @var color bg "Background" #181818
-@var color bg2 "Secondary background" #242424
-@var color search "Search button background" #202020
 @var color bd "Borders" #2e2e2e
 @var color bt "Buttons and texts" #e699eb
 @var color bt2 "Buttons when hovered" #d659de
-@var color str "Text inside the buttons" #000000
-@var color str2 "Alternative text inside buttons" #ffffff
+@var color str "Strings" #2e2e2e
 ==/UserStyle== */
 
 @-moz-document url-prefix("https://x.com") {
 
-/* main page little header >> section selector border-bottom */
-[class="css-g5y9jx r-xoduu5 r-1kihuf0 r-sdzlij r-1p0dtai r-hdaws3 r-s8bhmr r-u8s1d r-13qz1uu"]
-,a[href="/messages/compose"][data-testid="empty_state_button_text"] /* "New message" button on dm*/
-,[class*="r-l5o3uw"] /* menu item of reply scope while creating a post */
-{
-	background-color: bt !important;
-}
-
-/* "Reply" button - accompanies each post */
-[data-testid="tweetButton"]{
-	background-color: bt !important;
-} [data-testid="tweetButton"]:hover{
-	background-color: bt2 !important;
-}
-/* "Reply" button - fixed on top the page */
-[aria-label="Reply"] span{
-	color: str !important;
-}[aria-label="Reply"]{
-	background-color: bt !important;
-	border-color: bd !important; /* doesn't really matter */
-}
-
-/* main page little header */
-[class*="r-5zmot"]{
-	background-color: rgba(24,24,24,0.8); 
-	/* if opacity is used, then it won't have the blur effect */
-}
-
-body /* both sidebars */
-,[class*="r-yfoy6g"] /* timeline and search bar (padded by another css file) */
+html,body /* main page bg */
+,[data-orientation="horizontal"] /* header */
+,[class*="bg-primary sticky top-0 z-30"] /* header inside profile */
+,[class*="items-center gap-3 px-4 sm:gap-2 sm:px-2"] /* header inside notifications page */
+,[class="hidden gap-2 px-2 h-[53px] sm:flex items-start justify-between pt-3"] /* header inside explore page */
+,[class*="bg-primary sticky top-0 z-10"] /* header inside followers/following list */
+,aside > div > div > div:first-child::before /* around search button */
+,[role="article"]
 {
 	background-color: bg !important;
 }
 
-/* search bar */
-[class="r-8erxvq"]{
-	background-color: search;
+[class*="bg-btn-brand"]{
+    color: str !important;
 }
 
-/* borders */
-[class*="r-1ila09b"] /* timeline horizonal lines */
-,[class*="r-18bvks7"] /* timeline vertical lines and media */
-,[class*="r-126aqm3"] /* border of div(interaction counters) inside tweet analytics */
-,[class*="r-rs99b7 r-lrvibr r-6gpygo"] /* inside other user's profile */
-,button[aria-label*="Following "] /* "Following"/"Unfollow" button */
-{
-	border-color: bd !important;
-}
-
-/* "Follow button" */
-[aria-label*="Follow "] span{
-	color: str; /* regular span */
-} [aria-label*="Follow "][class="css-175oi2r r-sdzlij r-1phboty r-rs99b7 r-lrvibr r-2yi16 r-1qi8awa r-3pj75a r-1loqt21 r-o7ynqc r-6416eg r-1ny4l3l"]{
-	background-color: str2 !important; /* regular bg, default is already white */
-} [class="css-175oi2r r-sdzlij r-1phboty r-rs99b7 r-lrvibr r-2yi16 r-1qi8awa r-3pj75a r-1loqt21 r-o7ynqc r-6416eg r-jc7xae r-1ny4l3l"]{
-	background-color: #1BAC72; /* bg when hover */
-}
-[class="css-175oi2r r-sdzlij r-1phboty r-rs99b7 r-lrvibr r-2yi16 r-1qi8awa r-3pj75a r-1loqt21 r-o7ynqc r-6416eg r-jc7xae r-1ny4l3l"]>*>span::before{
-	content:"💓 "; /* string when hover */
-} [class="css-175oi2r r-sdzlij r-1phboty r-rs99b7 r-lrvibr r-2yi16 r-1qi8awa r-3pj75a r-1loqt21 r-o7ynqc r-6416eg r-jc7xae r-1ny4l3l"] span{
-	color: str; /* span when hover, default is already black */
-}
-
-/* "Following" button */
-[aria-label*="Following "][class="css-175oi2r r-sdzlij r-1phboty r-rs99b7 r-lrvibr r-2yi16 r-1qi8awa r-3pj75a r-1loqt21 r-o7ynqc r-6416eg r-1ny4l3l"]{
-	background-color: bg2 !important; /* regular bg */
-} [aria-label*="Following "] span{
-	color: str2; /* regular span */
-}
-
-/* "Unfollow" button */
-[class="css-175oi2r r-sdzlij r-1phboty r-rs99b7 r-lrvibr r-2yi16 r-1qi8awa r-3pj75a r-1loqt21 r-o7ynqc r-6416eg r-qqmkd0 r-1ny4l3l"]{
-	background-color: #AC1D1B; /* background when hover */
-} [class="css-175oi2r r-sdzlij r-1phboty r-rs99b7 r-lrvibr r-2yi16 r-1qi8awa r-3pj75a r-1loqt21 r-o7ynqc r-6416eg r-qqmkd0 r-1ny4l3l"]>*>span::before{
-	content:"💔 "; /* string when hover */
-}
-
-/*
-	"Follow" is a button by itself, "Following" and its hover "Unfollow" is the other button
-*/
-
-/* media bg (while hovering, it was changing colors) */
-[class*="r-18bvks7"]
-{
-	background-color: transparent;
-}
-
-/* line inside tweet analytics and between timeline posts */
-[class*="r-kuekak"]
-,[class*="r-157er04"] /* thread/replies lines */
-{
-	background-color: bd;
-}
-
-/* "Post" buttons aka old "Tweet" button */
+/* "Post" button */
 [aria-label="Post"],
 button[data-testid="tweetButtonInline"]{
 	background-color: bt !important;
 	border: 1px solid bd !important;
 }
 
-/* "Post" buttons hovered */
+/* "Post" button hovered */
 [aria-label="Post"]:hover,
 button[data-testid="tweetButtonInline"]:hover{
 	background-color: bt2 !important;
 }
 
-/* strings */
-a[href="/compose/post"]>* /* "Post" big button */
-,button[data-testid="tweetButtonInline"]>* /* "Post" small button */
-,a[href="/messages/compose"]>* /* "New message" */
-{
-	color: str !important;
-}
-
-/* fix visibility of location svg on new Post inside main timeline */
-[class*="r-icoktb"]{
-	opacity: 1;
-	/* this also fixes the location sharing icon */
-}
-
-/* svgs of timeline posting menu */
-svg[aria-hidden="true"][class="r-4qtqp9 r-yyyyoo r-dnmrzs r-bnwqim r-lrvibr r-m6rgpd r-z80fyv r-19wmn03"]{
-	fill: bt !important;
-}
-
-/* verified symbol */
-svg[aria-label="Verified account"]{
-	fill: bt !important;
-}
-
-/* new unread posts (circle notification on left sidebar) */
-[aria-label*="unread items"]{
+/* new unread posts (circle notification in Home button inside left sidebar) */
+[class*="bg-btn-brand"]{
 	background-color: bt;
-} [aria-label*="unread items"]>span{
-	color: str;
 }
 
-/* new notifications' bg on notification page */
-[class="css-175oi2r r-1mmae3n r-3pj75a r-1w2mbsr r-o7ynqc r-6416eg r-1ny4l3l r-1loqt21"]{
-	background-color: bg2 !important;
-}
-
-/* "Follows you" div */
-[data-testid="userFollowIndicator"]{
-	background-color: bg2;
-	position: relative; top: 2px;
-	margin: 5px;
-	padding: 5px;
-	font-size: 0.8em;
-}
-
-/* profile picture bg */
-[class="css-175oi2r r-1pi2tsx r-13qz1uu"]{
-	background-color: bg2 !important;
-}
-
-/* muted/block tweets */
-[class*="r-g6ijar"]{
-	background-color: bg2 !important;
-	border-color: bd !important;
-	/* line below looks cool but it's out of place */
-	/* box-shadow: 0 0 4px 1px black; */
-}
-
-/* block notification */
-[role="alert"]{
-    background-color: bt;
-} [role="alert"] span{
-    color: str !important;
-}
-
-/* blocked profile "View posts" */
-[data-testid="empty_state_button_text"]{
-    background-color: bt !important;
-} [data-testid="empty_state_button_text"]:hover{
-    background-color: bt2 !important;
-} [data-testid="empty_state_button_text"] span{
-    color: str;
-}
-
-/* loading circle */
-circle[r="14"]
-,[stroke-linecap="round"]{
-	stroke: bt !important;
-}
-
-/* timeline posts and right sidebar */
-.r-kemksi{
-    background-color: bg;
-}
-
-/* strings */
-div[class="css-146c3p1 r-bcqeeo r-qvutc0 r-1qd0xha r-q4m81j r-a023e6 r-rjixqe r-16dba41"] /* div that shows more posts/replies */
-,a[class="css-1jxf684 r-bcqeeo r-1ttztb7 r-qvutc0 r-poiln3 r-1loqt21"] /* hashtags and @ (doesn't work on hovers, but maybe that's fine?) */
-,a[class="css-146c3p1 r-bcqeeo r-1ttztb7 r-qvutc0 r-1qd0xha r-a023e6 r-rjixqe r-16dba41 r-1s2bzr4 r-1loqt21"] /* "show all" button on notifications */
-,div[class="css-146c3p1 r-bcqeeo r-1ttztb7 r-qvutc0 r-1qd0xha r-a023e6 r-rjixqe r-16dba41"]>span[class="css-1jxf684 r-bcqeeo r-1ttztb7 r-qvutc0 r-poiln3"] span[class="css-1jxf684 r-bcqeeo r-1ttztb7 r-qvutc0 r-poiln3"] /* "and" in notifications when there are hidden @ of accounts */
-,button[class="css-146c3p1 r-bcqeeo r-qvutc0 r-1qd0xha r-n6v787 r-1cwl3u0 r-16dba41 r-6koalj r-1w6e6rj r-14gqq1x r-1loqt21 r-fdjqy7"] /* "translate bio" (maybe has more uses?) */
-,a[role="link"] /* "view more" in bio + age of tweet on timeline (maybe has more uses?) */
-,a[href*="http"] /* any external links */
-,[class="css-146c3p1 r-bcqeeo r-1ttztb7 r-qvutc0 r-1qd0xha r-a023e6 r-rjixqe r-16dba41 r-11f147o"] /* yet another "show more replies" button */
-,[class="r-4qtqp9 r-yyyyoo r-dnmrzs r-bnwqim r-lrvibr r-m6rgpd r-1gs4q39 r-10ptun7 r-1janqcz"] /* svg of visibiliy scope on posting button on main timeline */
-,button[aria-label][role="button"]>div>span /* reply scope switcher while creating a post */
-,[class="css-1jxf684 r-dnmrzs r-1udh08x r-1udbk01 r-3s2u2q r-bcqeeo r-1ttztb7 r-qvutc0 r-poiln3 r-n6v787 r-1cwl3u0"] /* "show original/translation" */
-,[data-testid="tweet-text-show-more-link"] /* "Show more" button on posts */
-,[class*="r-1cvl2hr"] /* notification icon (inside notifications menu) */
-,[aria-label="Add post"]>div>svg /* "+" button while creating a post */
-{
+/* general strings and icons */
+[class*="text-brand"]{
 	color: bt !important;
 }
 
