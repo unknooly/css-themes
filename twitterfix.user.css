@@ -2,7 +2,7 @@
 @name           TwitterFix
 @namespace      https://github.com/unknooly/css-themes
 @updateURL      https://github.com/unknooly/css-themes/raw/main/twitterfix.user.css
-@version        1.2
+@version        1.2.1
 @description    Fix some stuff on Twitter (X)
 @author         Chaos (https://github.com/unknooly)
 ==/UserStyle== */
@@ -33,6 +33,7 @@
 ,section[class*="border-fg-alpha-06 bg-primary overflow-hidden rounded-2xl border bg-linear-to-br"]:has(>ul>li>[href="/i/broadcasts/2qVyAdNKKrjmMl"]) /* Live on X */
 ,section[class*="overflow-hidden rounded-2xl border border-fg-alpha-06 bg-primary bg-linear-to-br"] /* Today’s News, What’s happening, Who to follow */
 ,[aria-label="Footer"][class="flex flex-wrap items-center gap-y-1 px-4 py-3"] /* terms of service & stuff */
+,[class="css-g5y9jx r-18u37iz r-1w6e6rj r-3pj75a"] /* terms of service & stuff (pre-tailwind) */
 {
     /* removes right side bar */
     display: none !important;
@@ -42,7 +43,9 @@ input[placeholder="Search"]{
     /* home/explore pages' search button */
 	min-height: 50px;
     font-size: 20px;
-} [class="hidden gap-2 px-2 h-[53px] sm:flex items-start justify-between pt-3"]{
+} [class="hidden gap-2 px-2 h-[53px] sm:flex items-start justify-between pt-3"]
+,[class="css-g5y9jx r-1awozwy r-aqfbo4 r-kemksi r-18u37iz r-1h3ijdo r-6gpygo r-15ysp7h r-1h8ys4a r-1xcajam r-ipm5af r-136ojw6 r-1hycxz"] /* (pre-tailwind) */
+{
     /* creates distance for explore pages' search button */
     min-height: 80px;
 }
@@ -79,6 +82,7 @@ div:has(>button[class*="relative isolate outline-focus transition-colors before:
 /* Grok and AI */
 ,a[href="/i/grok"] /* Grok button on left sidebar */
 ,div:has(>[aria-label="Expand Grok"]) /* Grok button, similar to DMs button */
+,[data-testid="GrokDrawerHeader"] /* Grok button, similar to DMs button (pre-tailwind) */
 ,[aria-label="Explain this post"] /* Grok button on tweets */
 ,[class="css-175oi2r r-18u37iz r-1h0z5md"]:has([aria-label="Grok actions"]) /* "Explain this post" AI button */
 {

@@ -2,7 +2,7 @@
 @name           TwitterColors
 @namespace      https://github.com/unknooly/css-themes
 @updateURL		https://github.com/unknooly/css-themes/raw/main/twittercolors.user.css
-@version        1.2
+@version        1.2.1
 @description    Change color of Twitter (X)
 @author         Chaos (https://github.com/unknooly)
 
@@ -25,6 +25,9 @@ html,body /* main page bg */
 ,[class*="bg-primary sticky top-0 z-10"] /* header inside followers/following list */
 ,aside > div > div > div:first-child::before /* around search button */
 ,[role="article"]
+,[class="css-g5y9jx"] /* inside profile (pre-tailwind) */
+,[class="css-g5y9jx r-1awozwy r-18u37iz r-1h3ijdo r-1777fci r-bnwqim r-f8sm7e r-13qz1uu r-3pj75a"] /* header inside profile (pre-tailwind) */
+,[class="css-g5y9jx r-1awozwy r-aqfbo4 r-kemksi r-18u37iz r-1h3ijdo r-6gpygo r-15ysp7h r-1h8ys4a r-1xcajam r-ipm5af r-136ojw6 r-1hycxz"] /* behind search bar (pre-tailwind) */
 {
 	background-color: bg !important;
 }
@@ -46,8 +49,14 @@ button[data-testid="tweetButtonInline"]:hover{
 	background-color: bt2 !important;
 }
 
+/* search bar (pre-tailwind) */
+.r-kemksi{
+    background-color: #141414 !important;
+}
+
 /* new unread posts (circle notification in Home button inside left sidebar) */
-[class*="bg-btn-brand"]{
+[class*="bg-btn-brand"]
+{
 	background-color: bt;
 }
 
