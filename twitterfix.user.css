@@ -2,7 +2,7 @@
 @name           TwitterFix
 @namespace      https://github.com/unknooly/css-themes
 @updateURL      https://github.com/unknooly/css-themes/raw/main/twitterfix.user.css
-@version        1.2.1
+@version        1.2.2
 @description    Fix some stuff on Twitter (X)
 @author         Chaos (https://github.com/unknooly)
 ==/UserStyle== */
@@ -30,7 +30,7 @@
 }
 
 [class="css-g5y9jx r-kemksi r-1kqtdi0 r-1867qdf r-1phboty r-rs99b7 r-1ifxtd0 r-1udh08x"] /* main elements */
-,section[class*="border-fg-alpha-06 bg-primary overflow-hidden rounded-2xl border bg-linear-to-br"]:has(>ul>li>[href="/i/broadcasts/2qVyAdNKKrjmMl"]) /* Live on X */
+,section:has(>ul>li>[href*="/i/broadcasts/"]) /* Live on X */
 ,section[class*="overflow-hidden rounded-2xl border border-fg-alpha-06 bg-primary bg-linear-to-br"] /* Today’s News, What’s happening, Who to follow */
 ,[aria-label="Footer"][class="flex flex-wrap items-center gap-y-1 px-4 py-3"] /* terms of service & stuff */
 ,[class="css-g5y9jx r-18u37iz r-1w6e6rj r-3pj75a"] /* terms of service & stuff (pre-tailwind) */
